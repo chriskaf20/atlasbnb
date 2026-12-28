@@ -1,25 +1,72 @@
 // Tests de la logique métier (src/lib.ts) avec le lanceur intégré de Node : `npm test`.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { MAX_NIGHTS, addDays, dateRange, formatMoney, guestsParam, isDay, nightsBetween, norm, priceBreakdown, refundFor, stayError } from '../src/lib.ts'
+import {
+  MAX_NIGHTS,
+  addDays,
+  dateRange,
+  formatMoney,
+  guestsParam,
+  isDay,
+  nightsBetween,
+  norm,
+  priceBreakdown,
+  refundFor,
+  stayError,
+} from '../src/lib.ts'
 
 // Lubumbashi, Paris, les Amériques (ouest de l'UTC) et la Nouvelle-Zélande (UTC+13 en décembre)
-const ZONES = ['Africa/Lubumbashi', 'Europe/Paris', 'America/New_York', 'America/Los_Angeles', 'Pacific/Auckland']
+const ZONES = [
+  'Africa/Lubumbashi',
+  'Europe/Paris',
+  'America/New_York',
+  'America/Los_Angeles',
+  'Pacific/Auckland',
+]
 function inZone<T>(tz: string, fn: () => T): T {
   const prev = process.env.TZ
   process.env.TZ = tz
-  try { return fn() } finally { if (prev === undefined) delete process.env.TZ; else process.env.TZ = prev }
+  try {
+    return fn()
+  } finally {
+    if (prev === undefined) delete process.env.TZ
+    else process.env.TZ = prev
+  }
 }
 
 test('dateRange donne les mêmes nuits dans tous les fuseaux horaires', () => {
   for (const tz of ZONES) {
-    assert.deepEqual(inZone(tz, () => dateRange('2026-12-20', '2026-12-23')), ['2026-12-20', '2026-12-21', '2026-12-22'], tz)
-    assert.deepEqual(inZone(tz, () => dateRange('2026-12-30', '2027-01-02')), ['2026-12-30', '2026-12-31', '2027-01-01'], tz)
+    assert.deepEqual(
+      inZone(tz, () => dateRange('2026-12-20', '2026-12-23')),
+      ['2026-12-20', '2026-12-21', '2026-12-22'],
+      tz,
+    )
+    assert.deepEqual(
+      inZone(tz, () => dateRange('2026-12-30', '2027-01-02')),
+      ['2026-12-30', '2026-12-31', '2027-01-01'],
+      tz,
+    )
     // Passage à l'heure d'été (Amériques : 14 mars 2027 ; Europe : 28 mars 2027)
-    assert.deepEqual(inZone(tz, () => dateRange('2027-03-13', '2027-03-16')), ['2027-03-13', '2027-03-14', '2027-03-15'], tz)
-    assert.deepEqual(inZone(tz, () => dateRange('2027-03-27', '2027-03-30')), ['2027-03-27', '2027-03-28', '2027-03-29'], tz)
-    assert.equal(inZone(tz, () => nightsBetween('2027-03-13', '2027-03-16')), 3, tz)
-    assert.equal(inZone(tz, () => addDays('2027-02-28', 1)), '2027-03-01', tz)
+    assert.deepEqual(
+      inZone(tz, () => dateRange('2027-03-13', '2027-03-16')),
+      ['2027-03-13', '2027-03-14', '2027-03-15'],
+      tz,
+    )
+    assert.deepEqual(
+      inZone(tz, () => dateRange('2027-03-27', '2027-03-30')),
+      ['2027-03-27', '2027-03-28', '2027-03-29'],
+      tz,
+    )
+    assert.equal(
+      inZone(tz, () => nightsBetween('2027-03-13', '2027-03-16')),
+      3,
+      tz,
+    )
+    assert.equal(
+      inZone(tz, () => addDays('2027-02-28', 1)),
+      '2027-03-01',
+      tz,
+    )
   }
 })
 
@@ -41,7 +88,15 @@ test('isDay', () => {
 
 test('priceBreakdown : nuits, réductions, prix personnalisés, aucun NaN', () => {
   const l = { price: 100, cleaning: 20 }
-  assert.deepEqual(priceBreakdown(l, '2027-01-10', '2027-01-13'), { n: 3, base: 300, nightly: 100, discount: 0, cleaning: 20, service: 36, total: 356 })
+  assert.deepEqual(priceBreakdown(l, '2027-01-10', '2027-01-13'), {
+    n: 3,
+    base: 300,
+    nightly: 100,
+    discount: 0,
+    cleaning: 20,
+    service: 36,
+    total: 356,
+  })
   const week = priceBreakdown(l, '2027-01-10', '2027-01-17')
   assert.equal(week.discount, 56) // 8 % de 700
   assert.equal(priceBreakdown(l, '2027-01-01', '2027-01-29').discount, 420) // 15 % de 2 800

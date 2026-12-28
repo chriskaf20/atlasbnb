@@ -11,6 +11,7 @@ Aucune réservation ni aucun message n'est envoyé : les hôtels listés sont pr
 | `npm install` puis `npm run dev` | Serveur de développement (http://localhost:5173) |
 | `npm test` | Tests de la logique métier (`src/lib.ts`) — Node ≥ 22.18 ou ≥ 23.6 |
 | `npm run lint` | Analyse statique (oxlint) |
+| `npm run format` | Mise en forme du code (Prettier) ; `npm run format:check` vérifie sans modifier |
 | `npm run build` | Build de production dans `dist/` |
 | `npm run build:preview` | Aperçu en un seul fichier → `dist/index.html`, à ouvrir directement dans le navigateur |
 
