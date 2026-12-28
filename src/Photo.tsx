@@ -1,13 +1,17 @@
-// Illustrations générées (pas de vraies photos dans l'aperçu). Remplacées par les photos des hôtes plus tard.
+// Illustrations générées (pas de vraies photos dans l'aperçu), remplacées par les photos importées par l'hôte quand il y en a.
+import { useId, type CSSProperties } from 'react'
+import type { Listing } from './data'
+
 const SKIES = [['#f6c995', '#f9e7cf'], ['#9fd2e8', '#e3f3f8'], ['#f3a983', '#fbd9c2'], ['#b9c7ec', '#eef0fa'], ['#a8dcc5', '#e9f7f0']]
 const WALLS = ['#f4efe6', '#e9ddc9', '#dfe9e4', '#f1e1d6', '#e6e2f0', '#ece7da']
 const ACC = ['#c8102e', '#1d4f91', '#c9a227', '#2b2b2b', '#2f5d8a', '#8a4f7d', '#b8902c', '#3b7a3a']
 
 function pick<T>(a: T[], n: number) { return a[Math.abs(n) % a.length] }
 
-export function Photo({ seed, v = 0, className, style }: { seed: number; v?: number; className?: string; style?: React.CSSProperties }) {
+export function Photo({ seed, v = 0, className, style }: { seed: number; v?: number; className?: string; style?: CSSProperties }) {
   const sky = pick(SKIES, seed), wall = pick(WALLS, seed + v), acc = pick(ACC, seed * 3 + v), acc2 = pick(ACC, seed + 2)
-  const id = `g${seed}_${v}`
+  // Identifiant unique par instance : la même illustration peut apparaître deux fois sur une page.
+  const id = 'g' + useId().replace(/[^\w-]/g, '')
   const kind = v % 5
   return (
     <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className={className} style={{ display: 'block', width: '100%', height: '100%', ...style }} role="img" aria-label="Illustration du logement">
@@ -69,6 +73,12 @@ export function Photo({ seed, v = 0, className, style }: { seed: number; v?: num
       </>}
     </svg>
   )
+}
+
+/** Photo n° `v` d'un logement : photo de l'hôte si disponible, sinon illustration. */
+export function ListingPhoto({ l, v = 0 }: { l: Pick<Listing, 'seed' | 'photos' | 'title'>; v?: number }) {
+  if (l.photos?.length) return <img className="lp" src={l.photos[v % l.photos.length]} alt={v ? '' : l.title} loading="lazy" />
+  return <Photo seed={l.seed + Math.floor(v / 5)} v={v % 5} />
 }
 
 export function Avatar({ name, seed = 1, size = 40 }: { name: string; seed?: number; size?: number }) {

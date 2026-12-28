@@ -2,16 +2,17 @@
 // Les hôtels sont de vrais établissements de Lubumbashi : nom, catégorie et équipements tirés de sources publiques
 // (Accor, Tripadvisor, déc. 2026). Prix = estimations à confirmer. Pas de photos ni d'avis inventés pour eux.
 
-export type User = { id: string; name: string; city: string; joined: number; bio: string; superhost?: boolean; languages: string[]; work?: string; seed: number }
+export type User = { id: string; name: string; city: string; joined: number; bio: string; superhost?: boolean; languages: string[]; work?: string; seed: number; hotel?: boolean }
 export type Review = { id: string; listingId: string; authorId: string; date: string; rating: number; text: string }
 export type Listing = {
   id: string; title: string; city: string; area: string; country: string; type: string; category: string
-  lat: number; lng: number; price: number; cleaning: number; rating: number
+  lat: number; lng: number; price: number; cleaning: number
   guests: number; bedrooms: number; beds: number; baths: number
   amenities: string[]; hostId: string; description: string; seed: number
   instant: boolean; guestFav: boolean; booked: string[]; minNights: number
   cancellation: 'flexible' | 'moderate' | 'strict'; checkIn: string; checkOut: string
   hotel?: { stars?: number; rooms?: number; source: string }
+  photos?: string[] // photos importées par l'hôte (data URL, réduites)
 }
 
 export const CATEGORIES = [
@@ -86,10 +87,12 @@ const HOMES: Listing[] = NAMES.map((title, i) => {
   const bedrooms = type === 'Chambre privée' ? 1 : 1 + Math.floor(r() * 4)
   const am = AM_KEYS.filter(() => r() > 0.45)
   const cat = /lac|Lac/.test(title) ? 'lac' : /golf/.test(title) ? 'golf' : /piscine/.test(title) ? 'piscine' : /Ferme|potager|Écolodge/.test(title) ? 'nature' : /design|Loft|Penthouse|affaires/.test(title) ? (/affaires/.test(title) ? 'affaires' : 'design') : /Chambre/.test(title) ? 'chambres' : /Villa/.test(title) ? 'villas' : /centre|ville|marché/.test(title) ? 'centre' : CATS[i % CATS.length]
+  const lat = q[1] + (r() - 0.5) * 0.02, lng = q[2] + (r() - 0.5) * 0.02
+  const price = Math.round((35 + r() * 220) / 5) * 5, cleaning = Math.round(10 + r() * 30)
+  r() // ancien tirage de la note (la note vient désormais des avis) : conservé pour que les données de démo restent identiques
   return {
     id: 'l' + (i + 1), title, city: q[3], area: q[0], country: 'RDC', type, category: cat,
-    lat: q[1] + (r() - 0.5) * 0.02, lng: q[2] + (r() - 0.5) * 0.02,
-    price: Math.round((35 + r() * 220) / 5) * 5, cleaning: Math.round(10 + r() * 30), rating: Math.round((4.5 + r() * 0.5) * 100) / 100,
+    lat, lng, price, cleaning,
     guests: bedrooms * 2, bedrooms, beds: bedrooms + Math.floor(r() * 2), baths: Math.max(1, Math.floor(bedrooms / 1.5)),
     amenities: Array.from(new Set(['wifi', 'smoke', 'hotwater', 'generator', ...am, ...(cat === 'piscine' ? ['pool'] : [])])),
     hostId: 'u' + ((i % 8) + 1),
@@ -126,7 +129,7 @@ const HOTELS: Listing[] = HOTEL_DATA.map((h, i) => {
   const city = h.city ?? 'Lubumbashi'; const q = QUARTIERS.find(x => x[0] === h.area && x[3] === city)!
   return {
     id: 'h' + (i + 1), title: h.name, city, area: h.area, country: 'RDC', type: 'Hôtel', category: 'hotels',
-    lat: q[1] + (r() - 0.5) * 0.015, lng: q[2] + (r() - 0.5) * 0.015, price: h.price, cleaning: 0, rating: 0,
+    lat: q[1] + (r() - 0.5) * 0.015, lng: q[2] + (r() - 0.5) * 0.015, price: h.price, cleaning: 0,
     guests: 2, bedrooms: 1, beds: 1, baths: 1, amenities: Array.from(new Set(['smoke', 'hotwater', ...h.am])), hostId: 'hotel' + (i + 1),
     description: h.desc + '\n\nPrix « à partir de » estimé par AtlasBNB, à confirmer avec l\'hôtel. Les photos officielles seront ajoutées avec l\'accord de l\'établissement.',
     seed: 200 + i * 5, instant: false, guestFav: false, booked: [], minNights: 1, cancellation: 'moderate', checkIn: '14:00', checkOut: '12:00',
@@ -145,10 +148,12 @@ const REVIEW_TEXTS = [
   'Nous avons passé une semaine merveilleuse en famille. Les enfants ont adoré le jardin.',
   'Endroit magnifique, plus grand que prévu. Le groupe électrogène nous a sauvés pendant une coupure.',
 ]
+// Avis de démonstration datés par rapport à aujourd'hui (« novembre 2026 » figé vieillirait mal)
+function monthsAgo(n: number) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - n); return d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) }
 const REVIEWERS = ['Grâce', 'Daniel', 'Fatou', 'Kevin', 'Laura', 'Moïse', 'Chantal', 'Ibrahim', 'Sarah', 'Jean-Paul', 'Aïcha', 'Marc']
 export const REVIEWS: Review[] = HOMES.flatMap((l, i) => Array.from({ length: 4 + (i % 5) }, (_, k) => ({
   id: `r${i}_${k}`, listingId: l.id, authorId: REVIEWERS[(i + k) % REVIEWERS.length],
-  date: ['novembre 2026', 'octobre 2026', 'septembre 2026', 'août 2026', 'juin 2026', 'avril 2026'][k % 6],
+  date: monthsAgo([1, 2, 3, 4, 6, 8][k % 6]),
   rating: k % 4 === 3 ? 4 : 5, text: REVIEW_TEXTS[(i * 3 + k) % REVIEW_TEXTS.length],
 })))
 
