@@ -27,7 +27,8 @@ import {
   thisYear,
   todayISO,
 } from './lib'
-import { ListingPhoto, Avatar, Logo } from './Photo'
+import { ListingPhoto, Avatar } from './Photo'
+import { LogoFull, LogoMark, LogoWordmark } from './Brand'
 
 /* ---------- Modale ---------- */
 const FOCUSABLE =
@@ -553,11 +554,9 @@ export function Header() {
     <>
       <header className={'header' + (home ? ' tall' : '')}>
         <div className="wrap header-row">
-          <Link to="/" className="brand">
-            <Logo />
-            <span>
-              Atlas<b>BNB</b>
-            </span>
+          <Link to="/" className="brand" aria-label="AtlasBNB, accueil">
+            <LogoMark height={44} />
+            <LogoWordmark height={17} className="wordmark" />
           </Link>
           {!home && !hosting && (
             <div className="hdr-mid">
@@ -962,6 +961,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
+        <LogoFull height={150} className="foot-logo" />
         <div className="foot-cols">
           {cols.map(([h, ls]) => (
             <div key={h}>

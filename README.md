@@ -20,7 +20,7 @@ Aucune réservation ni aucun message n'est envoyé : les hôtels listés sont pr
 
 ## Déploiement
 
-Le build normal utilise des URL classiques (`/room/l1`, `/trips`…) : l'hébergeur doit renvoyer `index.html`
+Le build normal utilise des URL classiques (`/rooms/l1`, `/trips`…) : l'hébergeur doit renvoyer `index.html`
 pour toute route inconnue (règle « SPA fallback »), sinon un rechargement de page donne une 404.
 L'aperçu en un seul fichier n'a pas ce besoin (navigation en mémoire, mais l'URL ne change pas).
 
@@ -30,4 +30,14 @@ L'aperçu en un seul fichier n'a pas ce besoin (navigation en mémoire, mais l'U
 - `src/lib.ts` — dates, prix, validation d'un séjour, remboursements (sans React, testé dans `tests/`)
 - `src/store.tsx` — état global et sauvegarde locale
 - `src/ui.tsx`, `src/Photo.tsx` — composants partagés
+- `src/Brand.tsx` — logo (symbole, nom, logo complet)
 - `src/pages_*.tsx` — pages voyageur, hôte et compte
+
+## Identité visuelle
+
+- Logo officiel : `brand/atlasbnb-logo.png`. Versions vectorielles tracées depuis ce fichier, en couleurs à plat :
+  `brand/atlasbnb-logo.svg` (complet), `atlasbnb-mark.svg` (symbole), `atlasbnb-wordmark.svg` (nom), `favicon.svg`.
+  Si le fichier d'origine du graphiste (AI, SVG ou PDF) est disponible, il doit les remplacer.
+- Couleurs (`src/styles.css`) : bleu nuit `#0b1e3a` (boutons, liens, éléments actifs), or `#c79b32` (accents).
+  L'or du logo est trop clair pour du texte sur fond blanc : utiliser `--gold-d` pour les icônes et grands titres,
+  `--gold-ink` pour le texte. Le rouge (`--red`) est réservé aux favoris et à la pastille « non lu ».

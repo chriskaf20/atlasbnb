@@ -214,22 +214,3 @@ export function Avatar({
     </span>
   )
 }
-
-export function Logo({ size = 30 }: { size?: number }) {
-  // Marque originale : un « A » formé d'une boussole/montagne
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <circle cx="16" cy="16" r="15" fill="var(--brand)" />
-      <circle cx="16" cy="16" r="15" fill="none" stroke="var(--copper)" strokeWidth="2" />
-      <path
-        d="M8.5 23 L16 7.5 L23.5 23"
-        stroke="#fff"
-        strokeWidth="3"
-        fill="none"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      />
-      <path d="M11.5 18 H20.5" stroke="var(--blue)" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  )
-}

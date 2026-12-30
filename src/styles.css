@@ -1,8 +1,16 @@
 :root {
-  --brand: #c8102e;
-  --brand-d: #a00d25;
-  --copper: #c9a227;
-  --blue: #1d4f91;
+  /* Couleurs du logo (src/Brand.tsx) */
+  --navy: #0b1e3a;
+  --gold: #c79b32;
+  /* L'or du logo est trop clair sur du blanc : versions foncées pour les icônes
+     et grands titres (contraste ≥ 3:1) et pour le texte courant (≥ 4,5:1) */
+  --gold-d: #b88929;
+  --gold-ink: #8a6516;
+  --gold-soft: #f8f0dc;
+  --navy-soft: #e7ecf4;
+  --brand: var(--navy);
+  --brand-d: #1c3563; /* survol : plus clair que le bleu nuit, sinon invisible */
+  --red: #c8102e; /* favoris et pastille « non lu » */
   --ink: #1f1d1b;
   --muted: #6a6560;
   --line: #e4e0da;
@@ -113,10 +121,10 @@ hr {
   color: #c0392b;
 }
 .good {
-  color: var(--brand);
+  color: var(--gold-ink);
 }
 .accent {
-  color: var(--copper);
+  color: var(--gold-d);
 }
 .w100 {
   width: 100%;
@@ -258,14 +266,8 @@ hr {
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--blue);
-  letter-spacing: -0.02em;
-}
-.brand b {
-  color: var(--copper);
+  gap: 10px;
+  flex-shrink: 0;
 }
 .hdr-mid {
   flex: 1;
@@ -309,7 +311,7 @@ hr {
   width: 9px;
   height: 9px;
   border-radius: 9px;
-  background: var(--copper);
+  background: var(--red);
   position: absolute;
   top: 2px;
   right: 2px;
@@ -559,11 +561,11 @@ hr {
   opacity: 1;
 }
 .cal-day.range {
-  background: var(--soft);
+  background: var(--gold-soft);
   border-radius: 0;
 }
 .cal-day.sel {
-  background: var(--ink);
+  background: var(--navy);
   color: #fff;
 }
 .cal-day.sel small {
@@ -684,7 +686,8 @@ hr {
   stroke-width: 2;
 }
 .heart.on svg {
-  fill: var(--copper);
+  fill: var(--red);
+  stroke: var(--red);
 }
 .heart.plain {
   position: static;
@@ -695,8 +698,8 @@ hr {
   stroke: var(--ink);
 }
 .heart.plain.on svg {
-  fill: var(--copper);
-  stroke: var(--copper);
+  fill: var(--red);
+  stroke: var(--red);
 }
 .car-btn {
   position: absolute;
@@ -770,7 +773,7 @@ hr {
   grid-template-columns: 1.1fr 1fr;
   border-radius: 24px;
   overflow: hidden;
-  background: var(--blue);
+  background: var(--navy);
   color: #fff;
   margin-top: 18px;
   min-height: 320px;
@@ -796,8 +799,12 @@ hr {
   margin: 0 0 10px;
 }
 .promo-text .btn {
-  background: var(--brand);
+  background: var(--gold);
+  color: var(--navy);
   align-self: flex-start;
+}
+.promo-text .btn:hover:not(:disabled) {
+  background: #d8b04a;
 }
 .tags {
   display: grid;
@@ -1342,10 +1349,13 @@ textarea.input {
 .review p {
   margin: 6px 0 0;
 }
+.stars,
+.lucide-star {
+  color: var(--gold-d);
+}
 .stars {
   display: inline-flex;
   gap: 2px;
-  color: var(--ink);
 }
 .stars button:disabled {
   opacity: 1;
@@ -1491,8 +1501,8 @@ textarea.input {
   padding: 3px 10px;
   border-radius: 999px;
   margin-top: 6px;
-  background: #fbe7ea;
-  color: var(--brand);
+  background: var(--navy-soft);
+  color: var(--navy);
 }
 .status.pending {
   background: #fbeadf;
@@ -1519,8 +1529,8 @@ textarea.input {
   display: flex;
   gap: 10px;
   align-items: center;
-  background: #fbe7ea;
-  color: var(--brand-d);
+  background: var(--navy-soft);
+  color: var(--navy);
   font-weight: 600;
   padding: 14px 18px;
   border-radius: 12px;
@@ -1646,7 +1656,7 @@ textarea.input {
   color: #fff;
 }
 .mine .bubble .muted {
-  color: #f6d0d6;
+  color: #c3cde0;
 }
 .chat-input {
   display: flex;
@@ -1727,7 +1737,7 @@ textarea.input {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
 }
 .acc-card svg {
-  color: var(--blue);
+  color: var(--navy);
 }
 .acc-card:hover {
   box-shadow: var(--shadow);
@@ -1758,7 +1768,7 @@ main.wrap {
 
 /* aide */
 .help-hero {
-  background: var(--blue);
+  background: var(--navy);
   color: #fff;
   padding: 56px 0;
 }
@@ -1846,7 +1856,7 @@ main.wrap {
   align-items: flex-start;
 }
 .host-hero input[type='range'] {
-  accent-color: var(--copper);
+  accent-color: var(--brand);
 }
 .host-hero-img {
   aspect-ratio: 4/3;
@@ -1863,7 +1873,7 @@ main.wrap {
   width: 36px;
   height: 36px;
   border-radius: 99px;
-  background: var(--copper);
+  background: var(--navy);
   color: #fff;
   align-items: center;
   justify-content: center;
@@ -2015,7 +2025,7 @@ main.wrap {
   background: var(--soft);
 }
 .kpis svg {
-  color: var(--blue);
+  color: var(--navy);
 }
 .kpis b {
   font-size: 28px;
@@ -2100,7 +2110,7 @@ main.wrap {
   background: repeating-linear-gradient(45deg, #f2efeb, #f2efeb 6px, #fff 6px, #fff 12px);
 }
 .hc-day.sel {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--navy);
   background: var(--soft);
 }
 .hc-side {
@@ -2118,6 +2128,10 @@ main.wrap {
   border-top: 1px solid var(--line);
   padding: 44px 0 24px;
   margin-top: 20px;
+}
+.foot-logo {
+  display: block;
+  margin-bottom: 28px;
 }
 .foot-cols {
   display: grid;
@@ -2295,7 +2309,7 @@ main.wrap {
   }
 }
 @media (max-width: 560px) {
-  .brand span {
+  .brand .wordmark {
     display: none;
   }
   .search-pill {
@@ -2313,20 +2327,6 @@ main.wrap {
   margin: 0;
   width: 100%;
   max-width: none;
-}
-.brand b {
-  color: var(--brand);
-}
-.step-n {
-  background: var(--blue) !important;
-}
-.heart.on svg,
-.heart.plain.on svg {
-  fill: var(--brand);
-  stroke: var(--brand);
-}
-.dot {
-  background: var(--brand);
 }
 .header.tall ~ main .catbar {
   position: static;

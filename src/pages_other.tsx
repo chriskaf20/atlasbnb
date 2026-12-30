@@ -24,7 +24,8 @@ import {
 import { HELP } from './data'
 import { useStore, STORAGE_KEY, type Settings } from './store'
 import { average, hostOf, ratingLabel, thisYear } from './lib'
-import { Avatar, ListingPhoto, Logo } from './Photo'
+import { Avatar, ListingPhoto } from './Photo'
+import { LogoMark } from './Brand'
 import { Modal, ListingCard, Stars } from './ui'
 import { Empty, NotFound } from './pages_guest'
 
@@ -1028,7 +1029,7 @@ export function AuthModal() {
       {step === 'start' ? (
         <>
           <div className="row gap" style={{ marginBottom: 16 }}>
-            <Logo size={34} />
+            <LogoMark height={40} />
             <h2 style={{ margin: 0 }}>Bienvenue sur AtlasBNB</h2>
           </div>
           {mode === 'phone' ? (
